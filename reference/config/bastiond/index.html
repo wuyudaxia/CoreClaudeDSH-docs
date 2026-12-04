@@ -1,0 +1,794 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cnl5xlrx><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>bastiond.json | dsh-bastion</title><link rel="canonical" href="https://wuyudaxia.github.io/CoreClaudeDSH-docs/reference/config/bastiond/"/><link rel="alternate" hreflang="en" href="https://wuyudaxia.github.io/CoreClaudeDSH-docs/reference/config/bastiond/"/><link rel="alternate" hreflang="zh-CN" href="https://wuyudaxia.github.io/CoreClaudeDSH-docs/zh-cn/reference/config/bastiond/"/><link rel="alternate" hreflang="x-default" href="https://wuyudaxia.github.io/CoreClaudeDSH-docs/reference/config/bastiond/"/><link rel="sitemap" href="/CoreClaudeDSH-docs/sitemap-index.xml"/><link rel="shortcut icon" href="/CoreClaudeDSH-docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="bastiond.json"/><meta property="og:type" content="article"/><meta property="og:url" content="https://wuyudaxia.github.io/CoreClaudeDSH-docs/reference/config/bastiond/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every key of /etc/dsh-bastion/bastiond.json, the privileged daemon's configuration, with its type, default and meaning, taken from the schema."/><meta property="og:site_name" content="dsh-bastion"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every key of /etc/dsh-bastion/bastiond.json, the privileged daemon's configuration, with its type, default and meaning, taken from the schema."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/CoreClaudeDSH-docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/CoreClaudeDSH-docs/_astro/common.BzmlfRxt.css"><style>@layer starlight.components.icon{svg[data-astro-cid-d7fdq4bh]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{:root{--sl-badge-default-border:var(--sl-color-accent);--sl-badge-default-bg:var(--sl-color-accent-low);--sl-badge-default-text:#fff;--sl-badge-note-border:var(--sl-color-blue);--sl-badge-note-bg:var(--sl-color-blue-low);--sl-badge-note-text:#fff;--sl-badge-danger-border:var(--sl-color-red);--sl-badge-danger-bg:var(--sl-color-red-low);--sl-badge-danger-text:#fff;--sl-badge-success-border:var(--sl-color-green);--sl-badge-success-bg:var(--sl-color-green-low);--sl-badge-success-text:#fff;--sl-badge-caution-border:var(--sl-color-orange);--sl-badge-caution-bg:var(--sl-color-orange-low);--sl-badge-caution-text:#fff;--sl-badge-tip-border:var(--sl-color-purple);--sl-badge-tip-bg:var(--sl-color-purple-low);--sl-badge-tip-text:#fff}[data-theme=light]:root{--sl-badge-default-bg:var(--sl-color-accent-high);--sl-badge-note-bg:var(--sl-color-blue-high);--sl-badge-danger-bg:var(--sl-color-red-high);--sl-badge-success-bg:var(--sl-color-green-high);--sl-badge-caution-bg:var(--sl-color-orange-high);--sl-badge-tip-bg:var(--sl-color-purple-high)}.sl-badge[data-astro-cid-wb4mr472]{border:1px solid var(--sl-color-border-badge);font-family:var(--sl-font-system-mono);color:var(--sl-color-text-badge);background-color:var(--sl-color-bg-badge);overflow-wrap:anywhere;border-radius:.25rem;line-height:normal;display:inline-block}.sidebar-content .sl-badge[data-astro-cid-wb4mr472]{line-height:1;font-size:var(--sl-text-xs);padding:.125rem .375rem}.sidebar-content a[aria-current=page]>.sl-badge[data-astro-cid-wb4mr472]{--sl-color-bg-badge:transparent;--sl-color-border-badge:currentColor;color:inherit}.default[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-default-bg);--sl-color-border-badge:var(--sl-badge-default-border);--sl-color-text-badge:var(--sl-badge-default-text)}.note[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-note-bg);--sl-color-border-badge:var(--sl-badge-note-border);--sl-color-text-badge:var(--sl-badge-note-text)}.danger[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-danger-bg);--sl-color-border-badge:var(--sl-badge-danger-border);--sl-color-text-badge:var(--sl-badge-danger-text)}.success[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-success-bg);--sl-color-border-badge:var(--sl-badge-success-border);--sl-color-text-badge:var(--sl-badge-success-text)}.tip[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-tip-bg);--sl-color-border-badge:var(--sl-badge-tip-border);--sl-color-text-badge:var(--sl-badge-tip-text)}.caution[data-astro-cid-wb4mr472]{--sl-color-bg-badge:var(--sl-badge-caution-bg);--sl-color-border-badge:var(--sl-badge-caution-border);--sl-color-text-badge:var(--sl-badge-caution-text)}.small[data-astro-cid-wb4mr472]{font-size:var(--sl-text-xs);padding:.125rem .25rem}.medium[data-astro-cid-wb4mr472]{font-size:var(--sl-text-sm);padding:.175rem .35rem}.large[data-astro-cid-wb4mr472]{font-size:var(--sl-text-base);padding:.225rem .45rem}.sl-markdown-content :is(h1,h2,h3,h4,h5,h6) .sl-badge[data-astro-cid-wb4mr472]{vertical-align:middle}}
+</style><script type="module" src="/CoreClaudeDSH-docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-cnl5xlrx><a class="sl-skip-link" href="#_top" data-astro-cid-dpg2wcnr>Skip to content</a><div class="page sl-flex" data-astro-cid-y3443yk7><header class="header" data-astro-cid-y3443yk7><div class="header" data-astro-cid-sgl5q5uq><div class="title-wrapper sl-flex" data-astro-cid-sgl5q5uq><a href="/CoreClaudeDSH-docs/" class="site-title sl-flex" data-astro-cid-jkkp2luy><img alt src="/CoreClaudeDSH-docs/_astro/mark.d6oqJnD1.svg" width="32" height="32" data-astro-cid-jkkp2luy><span translate="no" data-astro-cid-jkkp2luy>dsh-bastion</span></a></div><div class="sl-flex print:hidden" data-astro-cid-sgl5q5uq><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-kpr3imlr="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-kpr3imlr><svg data-astro-cid-kpr3imlr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-kpr3imlr>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-kpr3imlr><kbd data-astro-cid-kpr3imlr>Ctrl</kbd><kbd data-astro-cid-kpr3imlr>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-kpr3imlr><div class="dialog-frame sl-flex" data-astro-cid-kpr3imlr><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-kpr3imlr>Cancel</button><div class="search-container" data-astro-cid-kpr3imlr><div id="starlight__search" data-astro-cid-kpr3imlr></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/CoreClaudeDSH-docs/_astro/Search.astro_astro_type_script_index_0_lang.BaqU2RaE.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-sgl5q5uq><div class="sl-flex social-icons" data-astro-cid-sgl5q5uq></div><starlight-theme-select data-astro-cid-gv47zwn5="true"><label style="--sl-select-width: 6.25em" data-astro-cid-xunto26t><span class="sr-only" data-astro-cid-xunto26t>Select theme</span><span class="icon label-icon" data-astro-cid-xunto26t><svg class="sl-theme-icon-dark" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-xunto26t><option value="dark" data-astro-cid-xunto26t>Dark</option><option value="light" data-astro-cid-xunto26t>Light</option><option value="auto" selected data-astro-cid-xunto26t>Auto</option></select><svg class="icon caret" data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-xunto26t><span class="sr-only" data-astro-cid-xunto26t>Select language</span><span class="icon label-icon" data-astro-cid-xunto26t><svg data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-xunto26t><option value="/CoreClaudeDSH-docs/reference/config/bastiond/" data-astro-cid-xunto26t>English</option><option value="/CoreClaudeDSH-docs/zh-cn/reference/config/bastiond/" data-astro-cid-xunto26t>简体中文</option></select><svg class="icon caret" data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-y3443yk7><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-22s4zrrj><svg class="open-menu" data-astro-cid-22s4zrrj="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-22s4zrrj="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-22s4zrrj>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-y3443yk7="true"><div class="sidebar-content sl-flex" data-astro-cid-y3443yk7><sl-sidebar-state-persist data-hash="0rawr6n" data-astro-cid-o7pblxga="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Get started</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/start/overview/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>What dsh-bastion is</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/start/quick-start/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Quick start: local demo</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/start/concepts/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Concepts and terms</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/start/factory/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Explore the factory</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/start/status/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Status and limitations</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Guides</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Install</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Choose a deployment</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/release/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Install a release (install.sh)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/personal/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Personal mode (all-in-one image)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/server-prepare/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Own server 1: prepare the host</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/server-dns-tls/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Own server 2: DNS and certificates</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/server-install/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Own server 3: install and check</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/compose/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Docker Compose from a checkout</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/systemd/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>systemd from a checkout</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/reverse-proxy/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Reverse proxies and Tailscale</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/verify-release/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Verify a release</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/install/uninstall/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Uninstall</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Runtimes and isolation</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/runtimes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Isolation levels and runtimes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/runtimes/vm-runtimes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Kata Containers and Firecracker</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/runtimes/workspace-backends/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Workspace backends and rootless</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Use the console</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/use/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Using the console</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/use/permission-modes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Permission modes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/use/network-access/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Network access and blocked hosts</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/use/headless-and-git/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Headless runs and git</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/use/memory-and-workspace/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Memory, workspace and signing out</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Operate a server</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Operations overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/secrets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Model key and other secrets</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/users/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Users, passwords and API tokens</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/sign-in-protection/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Sign-in protection and access reviews</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/sessions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Session templates, quotas and lifetimes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/network-levels/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Network levels and access requests</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/egress-presets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Egress presets and rate limits</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/usage-limits/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Usage and token limits</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/team-limits/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Team limits</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/host-capacity/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Host capacity</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/sizing/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Sizing: measured numbers</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/sandbox-image/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Sandbox image and git</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/model-sources/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Model sources</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/private-model-sources/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Private and IPv6 model sources</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/extensions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Approving extensions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/monitoring/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Monitoring and logs</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/audit/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Audit logs</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/doctor/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Health checks (doctor)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/support-bundle/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Support bundle</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/backups/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Backups and restore</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/upgrades/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Upgrades and rollback</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/upgrade-bundle/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Signed upgrade bundles</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/restart-survival/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Restart survival</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/operate/troubleshooting/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Troubleshooting</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Remote Control</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote Control overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/enable/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Switch it on and set access</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/connect/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Connect a machine</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/use-and-stop/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Use, stop and banners</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/headless/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Headless machines, services and proxies</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/resume/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Bring a session back</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/from-dsh/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>/remote-control inside dsh</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/local-host/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Local host sessions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/sandbox/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>The --sandbox option and the sandbox policy</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/remote-control/operations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Files, backup and handshake upgrades</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Sharing and teams</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Sharing overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/share-a-session/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Share a task</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/live-share/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Share a running dsh (live share)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/teams/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Teams</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/roles/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Custom roles and permissions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/invitations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Invitations</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/sharing/stored-data/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>What is stored where</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Plugins and extensions</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Plugins and extensions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/dsh-plugins/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Third-party dsh plugins</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/plugin-compatibility/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Plugin compatibility results</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/extension-concepts/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Extension concepts</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/extension-tutorial/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Tutorial: write an extension</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/extension-testing/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Tutorial: test and install it</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/remote-extensions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote extensions over EBP</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/plugin-ui/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>UI from dsh plugins (paths A, B, C)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/guides/extend/rules/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Rules for extension authors</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Security</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Threat model</span></a></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Claims</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c1-model-keys/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C1. Keys never reach the sandbox</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c2-egress/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C2. Only allowlisted egress</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c3-destroyed-tasks/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C3. Nothing recoverable after destroy</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c4-browser/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C4. No reach through the browser</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c5-rbac/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C5. Confined to RBAC</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c6-extensions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C6. Extensions confined to their grants</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c7-no-secrets-in-logs/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C7. No secret in logs or state</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c8-fail-closed/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C8. Failures close</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c9-delegation/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C9. Delegates and sharees gain nothing more</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/claims/c10-plugin-data/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>C10. Plugin data stays with its owner</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/agent-permissions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Agent permissions and git</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/host-sessions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Personal mode and host sessions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/remote-control/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote Control channel and review notes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/network-levels/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Network access levels</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/host-operations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Backup, restore and upgrade</span></a></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Audit findings</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/accounts/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Accounts and credentials</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/audit-trail/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Audit trail</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/workspace/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Workspace and files</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/devices/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Devices and Remote Control</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/limits/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Usage, limits and capacity</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/plugins/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Plugins and extensions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/findings/install-and-network/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Installer, network and support</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/residual-risks/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Trusted base and residual risks</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/security/reporting/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Reporting a vulnerability</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Reference</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Reference index</span></a></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Configuration</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/config/bastiond/" aria-current="page" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastiond.json</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/config/console/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>console.patch.yml</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/config/egress-policy/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Egress policies and presets</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/config/install-and-env/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>install.sh options and environment</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Command line</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="14"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/cli/bastionctl/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastionctl</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/cli/bastionctl-tasks/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastionctl: tasks, events, usage</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/cli/bastionctl-admin/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastionctl: users, roles, egress, plugins</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/cli/bastionctl-ops/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastionctl: doctor, backup, upgrade, audit</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/cli/bastion-connect/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastion-connect</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>HTTP API</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="15"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>HTTP API overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/tasks/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>API: tasks, runs and events</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/access/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>API: users, roles, teams, sharing</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/egress-usage/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>API: egress, model sources, usage</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/remote-control/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>API: Remote Control</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/plugins-extensions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>API: plugins and extensions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/api/bastiond-socket/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastiond socket API</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/extension-api/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Extension API and manifest</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/schemas/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Shared schemas</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/doctor-checks/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Doctor checks</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/audit-records/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Audit record actions</span></a></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Architecture decision records</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="16"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>All records</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0001-dependency-dossier-and-decisions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0001 Keep a dependency dossier and record …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0002-hand-written-websocket/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0002 Hand-written RFC 6455 WebSocket instead …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0003-hand-written-http-proxy/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0003 Hand-written task reverse proxy on …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0004-go-stdlib-only-gateway/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0004 Go standard library only for bastion-gw …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0005-preact-and-esbuild/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0005 Preact and esbuild for the console</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0006-ajv-for-json-schema/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0006 ajv for JSON Schema in TypeScript; own …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0007-openid-client-for-oidc/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0007 openid-client for OIDC login</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0008-gocryptfs-as-external-binary/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0008 gocryptfs as an external program for …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0009-gvisor-default-runtime/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0009 gVisor (runsc) as the default sandbox …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0010-other-in-house-replacements/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0010 Smaller in-house replacements</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0011-remote-control-noise-handshake/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0011 Remote-control channel cryptography …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0012-pinned-images-and-actions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0012 Pin images, build frontends and CI …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0013-build-and-test-toolchain/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0013 Build and test tools that score 9 or …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0014-platform-imposed-dependencies/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0014 Dependencies imposed by the dsh platform</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0015-operator-built-harness-bundles/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0015 Optional harness bundles built by the …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0016-platform-around-unmodified-dsh/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0016 A platform around unmodified dsh, not a …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0017-privileged-core-in-go/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0017 The privileged core is a Go daemon that …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0018-console-in-its-own-dsh-process/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0018 The console runs as a Cordis plugin in …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0019-one-extension-api-two-tiers/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0019 One extension API for every console …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0020-extension-ui-isolation/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0020 Extension UI renders in opaque iframes …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0021-task-ui-on-its-own-origin/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0021 Each task UI on its own origin, with a …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0022-model-relay-and-gateway-held-secrets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0022 Secrets live only in the gateway</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0023-per-task-key-and-crypto-shred/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0023 A per-task workspace key that exists …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0024-fail-closed-restarts/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0024 A bastiond restart destroys every task …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0025-state-in-json-files/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0025 State in JSON files with atomic writes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0026-two-modes-sessions-and-run-targets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0026 Two product modes on one session model …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0027-other-agents-experimental/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0027 Other agents stay behind an experimental …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0028-session-permission-modes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0028 Session permission modes; dsh&#39;s inner …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0029-sandbox-runtime-for-remote-control-sandbox/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0029 The network part of the Remote Control …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0030-upgrade-bundle-signatures-with-sigstore-go/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0030 Upgrade bundle signatures verified with …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0031-network-access-levels/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0031 Network access levels (none, limited …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0032-ipv6-internal-prefixes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0032 Internal global IPv6 ranges are …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0033-meter-gate-waits-for-reservations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0033 The meter gate waits for in-flight …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0035-connector-opens-cwd-as-dsh-workspace/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0035 The connector opens its working …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0036-exact-placeholder-forms/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0036 A secret-bound header value is exactly …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0037-resumable-remote-control-sessions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0037 A new connector process may resume an …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0038-remote-control-command-drives-the-connector/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0038 /remote-control in the dsh plugin only …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0039-connector-reaches-console-through-http-proxy/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0039 The connector reaches the console …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0040-held-dsh-session-gets-a-fresh-one/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0040 A dsh Session held by another dsh is …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0041-proxy-errors-negotiate-a-page/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0041 Proxy-origin errors answer a page load …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0042-share-current-conversation/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0042 /remote-control share shares the running …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0043-remote-control-runs-on-the-host-by-default/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0043 Remote Control runs in the real host …</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/adr/0044-docs-site-with-astro-starlight/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0044 The documentation site is built with …</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Changelog</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="17"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>About the changelog</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-added-1/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Added (1 of 2)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-added-2/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Added (2 of 2)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-changed/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Changed</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-1/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (1 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-2/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (2 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-3/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (3 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-4/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (4 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-5/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (5 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-6/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (6 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-fixed-7/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Fixed (7 of 7)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-security-1/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Security (1 of 2)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-security-2/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Security (2 of 2)</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-known-limitations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Known limitations</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/unreleased-upgrade-notes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Unreleased · Upgrade notes</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 - 2026-11-23</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1-added/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 · Added</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1-changed/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 · Changed</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1-security/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 · Security</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1-known-limitations/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 · Known limitations</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/reference/changelog/0-1-0-rc-1-upgrade-notes/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>0.1.0-rc.1 · Upgrade notes</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Architecture</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="18"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Overview</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/bastiond/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>bastiond and the privilege split</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/console/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Console and extensions</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/gateway/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Egress gateway</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/sandbox/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Cloud session sandbox</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/architecture/remote-control/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote Control</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Flows</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="19"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/task-lifecycle/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Task lifecycle</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/ui-handoff/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Opening a session’s UI</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/egress/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Model calls and egress</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/remote-control/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote Control session</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/live-share/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Sharing a running dsh</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/access-and-budgets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Roles, teams and budgets</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/flows/plugins/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Plugins: build, approve, use</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><details open data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Design decisions</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="20"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>All decisions</span></a></li><li data-astro-cid-ev7kvwnk><details data-astro-cid-ev7kvwnk><summary data-astro-cid-ev7kvwnk><span class="group-label" data-astro-cid-ev7kvwnk><span class="large" data-astro-cid-ev7kvwnk>Key decisions</span></span><svg class="caret" data-astro-cid-ev7kvwnk="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="21"></sl-sidebar-restore><ul data-astro-cid-ev7kvwnk><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/around-unmodified-dsh/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>A platform around unmodified dsh</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/two-modes-one-session-model/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Two modes, one session model</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/privilege-split/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Split by privilege</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/sandbox-per-session/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>One gVisor sandbox per session</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/default-deny-egress/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Default-deny egress; keys stay in the gateway</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/ephemeral-workspace-keys/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Workspace keys only in memory</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/task-ui-own-origin/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Each session UI on its own origin</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/one-extension-api/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>One extension API, isolated UI</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/remote-control-outbound-tunnel/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Remote Control over an outbound tunnel</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/host-by-default-sandbox-policy/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Host by default; admins may require the sandbox</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/share-running-dsh/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Share the running dsh only when an administrator allows it</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/roles-teams-budgets/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Roles in the console, limits enforced twice</span></a></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/plugins-built-in-a-sandbox/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Plugins built in a sandbox, approved by digest</span></a></li></ul></details></li><li data-astro-cid-ev7kvwnk><a href="/CoreClaudeDSH-docs/decisions/trade-offs/" data-astro-cid-ev7kvwnk><span data-astro-cid-ev7kvwnk>Technical trade-offs</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-iz27evfj><div class="social-icons" data-astro-cid-iz27evfj></div><starlight-theme-select data-astro-cid-gv47zwn5="true"><label style="--sl-select-width: 6.25em" data-astro-cid-xunto26t><span class="sr-only" data-astro-cid-xunto26t>Select theme</span><span class="icon label-icon" data-astro-cid-xunto26t><svg class="sl-theme-icon-dark" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-gv47zwn5="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-xunto26t><option value="dark" data-astro-cid-xunto26t>Dark</option><option value="light" data-astro-cid-xunto26t>Light</option><option value="auto" selected data-astro-cid-xunto26t>Auto</option></select><svg class="icon caret" data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-xunto26t><span class="sr-only" data-astro-cid-xunto26t>Select language</span><span class="icon label-icon" data-astro-cid-xunto26t><svg data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-xunto26t><option value="/CoreClaudeDSH-docs/reference/config/bastiond/" data-astro-cid-xunto26t>English</option><option value="/CoreClaudeDSH-docs/zh-cn/reference/config/bastiond/" data-astro-cid-xunto26t>简体中文</option></select><svg class="icon caret" data-astro-cid-xunto26t="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-d7fdq4bh><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-y3443yk7><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-l4cyv2k5><aside class="right-sidebar-container print:hidden" data-astro-cid-l4cyv2k5><div class="right-sidebar" data-astro-cid-l4cyv2k5><div class="lg:sl-hidden" data-astro-cid-bzwxe4wr><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-micrhfco="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-micrhfco><details id="starlight__mobile-toc" data-astro-cid-micrhfco><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-micrhfco><span class="toggle sl-flex" data-astro-cid-micrhfco>On this page<svg class="caret" data-astro-cid-micrhfco="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-d7fdq4bh><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-micrhfco></span></summary><div class="dropdown" data-astro-cid-micrhfco><ul class="isMobile" style="--depth: 0;" data-astro-cid-ulib76ro><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#_top" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#how-changes-apply" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>How changes apply</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#names-socket-and-state" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Names, socket and state</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#network" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Network</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#gateway" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Gateway</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#images-and-bundles" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Images and bundles</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#runtime-and-workspace" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Runtime and workspace</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#secrets-and-presets" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Secrets and presets</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#network-access-levels" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Network access levels</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#templates-and-permission-modes" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Templates and permission modes</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#capacity-and-limits" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Capacity and limits</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#audit-backup-upgrade-and-restart-survival" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Audit, backup, upgrade and restart survival</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#model-sources" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Model sources</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#plugins" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Plugins</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#usage-metering" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Usage metering</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#read-next" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Read next</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/CoreClaudeDSH-docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-bzwxe4wr><div class="sl-container" data-astro-cid-bzwxe4wr><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-ulib76ro><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#_top" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#how-changes-apply" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>How changes apply</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#names-socket-and-state" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Names, socket and state</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#network" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Network</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#gateway" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Gateway</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#images-and-bundles" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Images and bundles</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#runtime-and-workspace" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Runtime and workspace</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#secrets-and-presets" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Secrets and presets</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#network-access-levels" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Network access levels</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#templates-and-permission-modes" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Templates and permission modes</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#capacity-and-limits" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Capacity and limits</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#audit-backup-upgrade-and-restart-survival" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Audit, backup, upgrade and restart survival</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#model-sources" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Model sources</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#plugins" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Plugins</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#usage-metering" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Usage metering</span></a></li><li style="--depth: 0;" data-astro-cid-ulib76ro><a href="#read-next" style="--depth: 0;" data-astro-cid-ulib76ro><span style="--depth: 0;" data-astro-cid-ulib76ro>Read next</span></a></li></ul></nav></starlight-toc><script type="module" src="/CoreClaudeDSH-docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-l4cyv2k5><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-cnl5xlrx><div class="content-panel" data-astro-cid-4543nqas><div class="sl-container" data-astro-cid-4543nqas><h1 id="_top" data-astro-cid-ehxu6qbf>bastiond.json</h1></div></div><div class="content-panel" data-astro-cid-4543nqas><div class="sl-container" data-astro-cid-4543nqas><div class="sl-markdown-content"><p><code dir="auto">/etc/dsh-bastion/bastiond.json</code> configures bastiond, the root daemon that starts sessions and the
+egress gateway. The schema is <code dir="auto">schemas/bastiond-config.v1.json</code>; <code dir="auto">deploy/examples/bastiond.json</code> is
+a working example. Omitted optional fields take the defaults below.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-changes-apply">How changes apply</h2><a class="sl-anchor-link" href="#how-changes-apply"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How changes apply”</span></a></div>
+<ul>
+<li>bastiond validates the file at start and <strong>refuses to run with an invalid one</strong> (for example a
+template naming an unknown image or preset).</li>
+<li>There is no reload: <strong>restart bastiond to apply changes</strong>. With the default
+<code dir="auto">survival.mode: "off"</code> a restart ends every session (<a href="/CoreClaudeDSH-docs/guides/operate/restart-survival/">restart survival</a>).</li>
+<li>Some settings are also editable in the console and are then kept in overlays under
+<code dir="auto">&#x3C;stateDir>/config/</code> (model sources, network access levels). The keys <code dir="auto">modelSources.consoleEditable</code>
+and <code dir="auto">egressLevels.consoleEditable</code> decide whether that is allowed.</li>
+</ul>
+<p>Required keys: <code dir="auto">version</code> (always <code dir="auto">1</code>), <code dir="auto">stateDir</code>, <code dir="auto">socket</code>, <code dir="auto">taskDomain</code>, <code dir="auto">consoleHost</code>,
+<code dir="auto">network</code>, <code dir="auto">gateway</code>, <code dir="auto">images</code>, <code dir="auto">presets</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="names-socket-and-state">Names, socket and state</h2><a class="sl-anchor-link" href="#names-socket-and-state"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Names, socket and state”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">version</code></td>
+<td><code dir="auto">1</code></td>
+<td>schema version</td>
+</tr>
+<tr>
+<td><code dir="auto">stateDir</code></td>
+<td>path, <code dir="auto">/var/lib/dsh-bastion</code></td>
+<td>bastiond's state</td>
+</tr>
+<tr>
+<td><code dir="auto">socket.path</code></td>
+<td>path, <code dir="auto">/run/dsh-bastion/bastiond.sock</code></td>
+<td>the API socket</td>
+</tr>
+<tr>
+<td><code dir="auto">socket.group</code></td>
+<td>name</td>
+<td>group of the socket (<code dir="auto">bastion-api</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">socket.consoleUid</code></td>
+<td>integer</td>
+<td>peer uid of the console process; it must also present the bearer credential</td>
+</tr>
+<tr>
+<td><code dir="auto">socket.consoleCredentialFile</code></td>
+<td>path</td>
+<td>32 random bytes, <code dir="auto">root:bastion-console</code> <code dir="auto">0640</code></td>
+</tr>
+<tr>
+<td><code dir="auto">taskDomain</code></td>
+<td>host name</td>
+<td>session origins are <code dir="auto">t-&#x3C;id>.&#x3C;taskDomain></code></td>
+</tr>
+<tr>
+<td><code dir="auto">consoleHost</code></td>
+<td>host name, optional <code dir="auto">:port</code></td>
+<td>the console's host; used for <code dir="auto">frame-ancestors</code> in the policy summary only</td>
+</tr>
+<tr>
+<td><code dir="auto">publicPort</code></td>
+<td>1–65535, 443 when omitted</td>
+<td>the port browsers use for the console and the sessions, when it is not 443 (Compose writes <code dir="auto">CONSOLE_PORT</code>). Session links that bastiond hands out (<code dir="auto">urls.ui</code>, <code dir="auto">bastionctl task show</code>) carry it. Behind a reverse proxy on 443, set it to 443 (or remove it): the Compose value is the console's own port, not the proxy's</td>
+</tr>
+<tr>
+<td><code dir="auto">dshCookieTtlSeconds</code></td>
+<td>60–86400, <code dir="auto">82800</code></td>
+<td>lifetime of the dsh credential bastiond mints for the console (23 h; at most one day)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="network">Network</h2><a class="sl-anchor-link" href="#network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Network”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">network.pool</code></td>
+<td>IPv4 CIDR, <code dir="auto">10.213.0.0/16</code></td>
+<td>address pool for per-session networks</td>
+</tr>
+<tr>
+<td><code dir="auto">network.prefixLen</code></td>
+<td>16–29, <code dir="auto">28</code></td>
+<td>size of each session network (a /28 by default)</td>
+</tr>
+<tr>
+<td><code dir="auto">network.egressNetwork</code></td>
+<td>Docker name, <code dir="auto">bastion-egress</code></td>
+<td>the gateway's network</td>
+</tr>
+<tr>
+<td><code dir="auto">network.dnsResolvers</code></td>
+<td>1–8 IPv4 addresses</td>
+<td>resolvers the gateway uses (sandboxes have no DNS)</td>
+</tr>
+<tr>
+<td><code dir="auto">network.ipv6Egress.enabled</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>opt-in IPv6 on the egress network, for private model sources whose host name resolves to IPv6 addresses</td>
+</tr>
+<tr>
+<td><code dir="auto">network.ipv6Egress.subnet</code></td>
+<td>IPv6 /64, <code dir="auto">fd3c:6b1f:7a2e:1::/64</code></td>
+<td>the egress network's subnet: a unique local /64 that overlaps no Docker network, host address or host route</td>
+</tr>
+<tr>
+<td><code dir="auto">network.ipv6InternalPrefixes</code></td>
+<td>up to 64 CIDRs</td>
+<td>internal networks numbered from global IPv6 space; always blocked for the gateway (ADR 0032)</td>
+</tr>
+<tr>
+<td><code dir="auto">network.ipv6NoInternalGlobalPrefixes</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>the operator's statement that no reachable network uses global IPv6 addresses internally</td>
+</tr>
+<tr>
+<td><code dir="auto">network.ipv6Nat64Prefixes</code></td>
+<td>up to 16 prefixes</td>
+<td>network-specific NAT64 prefixes (RFC 6052); an address under one is judged by the IPv4 address it embeds</td>
+</tr>
+</tbody>
+</table>
+<p>With <code dir="auto">network.ipv6Egress</code> off (the default) the egress network has no IPv6 and bastiond makes no
+ip6tables call; an IPv6-only private source fails closed. With it on, bastiond installs IPv6
+<code dir="auto">DOCKER-USER</code> rules before the gateway starts and refuses to start without ip6tables; IPv6 literals
+in upstreams stay refused (<code dir="auto">ip_literal</code>) and session networks never get IPv6. Only unique local
+addresses (<code dir="auto">fc00::/7</code>) count as private, so turning it on gives the gateway general public IPv6
+egress: exactly one of <code dir="auto">network.ipv6InternalPrefixes</code> (non-empty) and
+<code dir="auto">network.ipv6NoInternalGlobalPrefixes: true</code> is then required, or bastiond does not start. The
+host's own global prefixes are denied either way. <code dir="auto">64:ff9b::/96</code> is always handled as NAT64, and
+the gateway discovers further NAT64 prefixes from its resolvers (RFC 7050) at start and every 10
+minutes; doctor D-NET-05 warns while a discovered prefix is neither declared nor denied. Details:
+<a href="/CoreClaudeDSH-docs/guides/operate/private-model-sources/">private and IPv6 model sources</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="gateway">Gateway</h2><a class="sl-anchor-link" href="#gateway"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Gateway”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">gateway.image</code></td>
+<td>string</td>
+<td>the gateway image</td>
+</tr>
+<tr>
+<td><code dir="auto">gateway.container</code></td>
+<td>Docker name, <code dir="auto">bastion-gw</code></td>
+<td>the gateway container's name</td>
+</tr>
+<tr>
+<td><code dir="auto">gateway.controlDir</code></td>
+<td>path, <code dir="auto">/run/dsh-bastion/gw</code></td>
+<td>the gateway's control socket directory</td>
+</tr>
+<tr>
+<td><code dir="auto">gateway.mitm</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>accept <code dir="auto">inspect: "mitm"</code> rules (per-task CA, TLS interception, secret injection); <code dir="auto">false</code> starts the gateway with <code dir="auto">--no-mitm</code></td>
+</tr>
+<tr>
+<td><code dir="auto">gateway.upstreamCAFile</code></td>
+<td>path</td>
+<td>PEM file of extra root CAs the gateway trusts for upstream TLS (model relays, mitm rules, Test connection): an internal CA or a TLS-inspecting proxy. Bind-mounted read-only; must be readable by uid 65532 (mode <code dir="auto">0644</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="images-and-bundles">Images and bundles</h2><a class="sl-anchor-link" href="#images-and-bundles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Images and bundles”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">images.&#x3C;id>.ref</code></td>
+<td>string</td>
+<td>the image reference; <code dir="auto">default</code> is used when a session names none</td>
+</tr>
+<tr>
+<td><code dir="auto">images.&#x3C;id>.digest</code></td>
+<td><code dir="auto">sha256:…</code></td>
+<td>pinned digest</td>
+</tr>
+<tr>
+<td><code dir="auto">images.&#x3C;id>.dshVersion</code></td>
+<td>string</td>
+<td>dsh version inside the image; required for images a bundle with seed dsh uses</td>
+</tr>
+<tr>
+<td><code dir="auto">images.&#x3C;id>.provides</code></td>
+<td>up to 64 names, default <code dir="auto">node</code>, <code dir="auto">npm</code></td>
+<td>programs the image has, checked against a catalog plugin's <code dir="auto">requires</code></td>
+</tr>
+<tr>
+<td><code dir="auto">bundles.&#x3C;id></code></td>
+<td>harness bundle (<code dir="auto">harness-bundle.v1.json</code>), at most 32</td>
+<td>agents a task can select with <code dir="auto">spec.bundle</code>; the built-in bundle <code dir="auto">dsh</code> exists unless one of that name is defined</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Experimental agents.</strong> <code dir="auto">deploy/examples/bastiond.json</code> offers only dsh. Bundles for other agents
+(<code dir="auto">opencode</code>, <code dir="auto">claude-code</code>) are experimental and not part of the supported product (ADR 0027);
+<code dir="auto">deploy/examples/bastiond.experimental-bundles.json</code> is the same example plus their <code dir="auto">bundles</code>, their
+<code dir="auto">images</code> and the template <code dir="auto">opencode-headless</code>. Copy those three entries only if you have a reason
+to; while more than one bundle is configured, <strong>New task</strong> shows an agent picker.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="runtime-and-workspace">Runtime and workspace</h2><a class="sl-anchor-link" href="#runtime-and-workspace"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Runtime and workspace”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">runtime.default</code></td>
+<td>name, <code dir="auto">runsc</code></td>
+<td><code dir="auto">runsc</code>, <code dir="auto">runc</code> (needs <code dir="auto">allowRunc</code>) or a key of <code dir="auto">classes</code></td>
+</tr>
+<tr>
+<td><code dir="auto">runtime.allowRunc</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>allow tasks under runc</td>
+</tr>
+<tr>
+<td><code dir="auto">runtime.fallbackToRunc</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>when the default runtime is not installed, start tasks that name no runtime under runc (needs <code dir="auto">allowRunc</code>); they report <code dir="auto">isolation.level</code> <code dir="auto">shared-kernel</code> and <code dir="auto">isolation.fallbackFrom</code></td>
+</tr>
+<tr>
+<td><code dir="auto">runtime.classes.&#x3C;name>.dockerRuntime</code></td>
+<td>name</td>
+<td>runtime passed to Docker (<code dir="auto">HostConfig.Runtime</code>), for example <code dir="auto">io.containerd.kata.v2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">runtime.classes.&#x3C;name>.isolationLevel</code></td>
+<td><code dir="auto">microvm</code>, <code dir="auto">userspace-kernel</code>, <code dir="auto">shared-kernel</code></td>
+<td>the level the class reports</td>
+</tr>
+<tr>
+<td><code dir="auto">runtime.classes.&#x3C;name>.fuseAllowOther</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>mount FUSE workspaces with <code dir="auto">allow_other</code> (when the runtime reads the bind mount as a non-root host user)</td>
+</tr>
+<tr>
+<td><code dir="auto">workspace.default</code></td>
+<td><code dir="auto">gocryptfs</code>, <code dir="auto">ephemeral</code>, <code dir="auto">luks</code>; <code dir="auto">gocryptfs</code></td>
+<td>default workspace backend</td>
+</tr>
+<tr>
+<td><code dir="auto">workspace.allowed</code></td>
+<td>list, <code dir="auto">["gocryptfs", "ephemeral"]</code></td>
+<td>backends tasks may ask for</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/CoreClaudeDSH-docs/guides/runtimes/">isolation levels and runtimes</a> and <a href="/CoreClaudeDSH-docs/guides/runtimes/workspace-backends/">workspace backends</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="secrets-and-presets">Secrets and presets</h2><a class="sl-anchor-link" href="#secrets-and-presets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Secrets and presets”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">secretsDir</code></td>
+<td>path, <code dir="auto">/etc/dsh-bastion/secrets.d</code></td>
+<td>one file per secret, root <code dir="auto">0600</code></td>
+</tr>
+<tr>
+<td><code dir="auto">secretHosts.&#x3C;secret></code></td>
+<td>host names or <code dir="auto">*.suffix</code></td>
+<td>the upstream hosts each secret may be sent to. A policy submitted through the API may attach a secret only to relays and mitm rules whose hosts are all listed; a secret without an entry cannot be used in such a policy at all. Presets are checked against the entries that exist</td>
+</tr>
+<tr>
+<td><code dir="auto">presets.&#x3C;name></code></td>
+<td>egress policy</td>
+<td>named egress policies (<code dir="auto">deploy/examples/policies/</code>); names match <code dir="auto">^[a-z0-9+-]{1,32}$</code></td>
+</tr>
+</tbody>
+</table>
+<p>Policies and presets: <a href="/CoreClaudeDSH-docs/reference/config/egress-policy/">Egress policies and presets</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="network-access-levels">Network access levels</h2><a class="sl-anchor-link" href="#network-access-levels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Network access levels”</span></a></div>
+<p><code dir="auto">egressLevels</code> (ADR 0031): <code dir="auto">none</code>, <code dir="auto">limited</code> (the default allowlist plus custom domains) and <code dir="auto">full</code>
+(any public host name, off by default).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">egressLevels.default</code></td>
+<td><code dir="auto">none</code>, <code dir="auto">limited</code>, <code dir="auto">full</code>; <code dir="auto">limited</code></td>
+<td>level of a new session whose request, template and bundle name no egress; <code dir="auto">none</code> restores the pre-0.2 default (deepseek only)</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.basePreset</code></td>
+<td>preset name, <code dir="auto">deepseek-only</code></td>
+<td>preset whose relays, rules, limits and audit form the base of every level</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.allowlistFile</code></td>
+<td>path</td>
+<td>an <code dir="auto">egress-allowlist.v1</code> file replacing the built-in default allowlist</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.consoleEditable</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>admins with <code dir="auto">egress:manage</code> may edit the allowlist and team lists in the console (overlay <code dir="auto">&#x3C;stateDir>/config/egress-levels.json</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.full.enabled</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>whether level <code dir="auto">full</code> is available</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.full.consoleToggle</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>admins with <code dir="auto">egress:manage</code> may switch <code dir="auto">full</code> on or off in the console</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.full.ports</code></td>
+<td>1–16 ports, <code dir="auto">[443, 80]</code></td>
+<td>ports <code dir="auto">full</code> opens</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.accessRequests.enabled</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>users may ask for blocked hosts</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.accessRequests.maxPendingPerTask</code></td>
+<td>1–100, <code dir="auto">5</code></td>
+<td>pending requests per session</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.accessRequests.maxPerUserPerHour</code></td>
+<td>1–1000, <code dir="auto">20</code></td>
+<td>requests per user per hour</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.accessRequests.maxPending</code></td>
+<td>1–10000, <code dir="auto">200</code></td>
+<td>pending requests in total</td>
+</tr>
+<tr>
+<td><code dir="auto">egressLevels.accessRequests.expireHours</code></td>
+<td>1–720, <code dir="auto">24</code></td>
+<td>when a pending request expires</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="templates-and-permission-modes">Templates and permission modes</h2><a class="sl-anchor-link" href="#templates-and-permission-modes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Templates and permission modes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">templates.&#x3C;id>.title</code></td>
+<td>string (1–80) or <code dir="auto">{en, zh-CN}</code></td>
+<td>shown in <strong>New task</strong> and <code dir="auto">bastionctl task new --template</code>; <code dir="auto">en</code> is required and is the fallback</td>
+</tr>
+<tr>
+<td><code dir="auto">templates.&#x3C;id>.description</code></td>
+<td>string (up to 400) or <code dir="auto">{en, zh-CN}</code></td>
+<td>as <code dir="auto">title</code></td>
+</tr>
+<tr>
+<td><code dir="auto">templates.&#x3C;id>.spec</code></td>
+<td>partial task spec</td>
+<td>everything of a task spec except <code dir="auto">version</code> and <code dir="auto">name</code>; bastiond checks at start that each template yields a valid spec</td>
+</tr>
+<tr>
+<td><code dir="auto">permissionModes.default</code></td>
+<td><code dir="auto">ask</code>, <code dir="auto">auto-edit</code>, <code dir="auto">full</code>; <code dir="auto">full</code></td>
+<td>mode of a web dsh session that names none (ADR 0028)</td>
+</tr>
+<tr>
+<td><code dir="auto">permissionModes.allowed</code></td>
+<td>list, all three</td>
+<td>modes sessions may start in or switch to. Headless runs and non-dsh bundles always use <code dir="auto">full</code>, so they are refused when <code dir="auto">full</code> is not allowed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Session names.</strong> A session's name is 1–80 characters of English letters (A–Z, a–z), digits,
+spaces, dots, dashes and underscores (<code dir="auto">^[A-Za-z0-9 ._-]{1,80}$</code> in <code dir="auto">schemas/task-spec.v1.json</code>).
+Other scripts, Chinese included, are refused: <strong>New task</strong> says so under the field, and the API
+answers <code dir="auto">422 invalid_spec</code> with the path <code dir="auto">/name</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="capacity-and-limits">Capacity and limits</h2><a class="sl-anchor-link" href="#capacity-and-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Capacity and limits”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">capacity.memoryReserveMiB</code></td>
+<td>0–1048576, <code dir="auto">2048</code></td>
+<td>memory kept for the host: the OS, Docker, bastiond, the gateway (1 GiB limit) and the console</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.memoryOvercommit</code></td>
+<td>up to 16, <code dir="auto">1</code></td>
+<td>how far the sum of task memory limits may exceed host memory minus the reserve; <code dir="auto">1</code> never promises more than there is</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.cpuOvercommit</code></td>
+<td>up to 64, <code dir="auto">4</code></td>
+<td>how far the sum of task CPU limits may exceed the host's CPUs</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.memorySafetyMarginMiB</code></td>
+<td>0–65536, <code dir="auto">256</code></td>
+<td>headroom <code dir="auto">MemAvailable</code> must keep above a new task's memory limit</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.useCgroupLimit</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>use the limits of the cgroup Docker creates sandboxes under when they are below the host's</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.cgroupParent</code></td>
+<td>cgroup path or slice</td>
+<td>the cgroup dockerd uses with <code dir="auto">--cgroup-parent</code>; unset: Docker's default for its cgroup driver</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.enforce</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td><code dir="auto">false</code> reports capacity but admits every task (<code dir="auto">limits.maxTasks</code> and quotas still apply)</td>
+</tr>
+<tr>
+<td><code dir="auto">capacity.builderWaitSeconds</code></td>
+<td>0–86400, <code dir="auto">600</code></td>
+<td>how long a plugin build refused for host capacity waits (<code dir="auto">waiting_capacity</code>) and is retried; <code dir="auto">0</code> fails it at once</td>
+</tr>
+<tr>
+<td><code dir="auto">limits.maxTasks</code></td>
+<td><code dir="auto">"auto"</code> or a number; <code dir="auto">"auto"</code></td>
+<td>most live tasks on the host; <code dir="auto">auto</code> derives it from memory, CPUs and the address pool</td>
+</tr>
+<tr>
+<td><code dir="auto">limits.maxTasksPerOwner</code></td>
+<td>integer, <code dir="auto">4</code></td>
+<td>live tasks per owner (the default of <code dir="auto">quotas.*.maxTasks</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">limits.maxTtlSeconds</code></td>
+<td>300–604800, <code dir="auto">604800</code></td>
+<td>longest lifetime</td>
+</tr>
+<tr>
+<td><code dir="auto">limits.concurrentProvisions</code></td>
+<td>1–64, <code dir="auto">4</code></td>
+<td>tasks being provisioned at once</td>
+</tr>
+<tr>
+<td><code dir="auto">limits.quotas.default</code>, <code dir="auto">limits.quotas.owners.&#x3C;user></code></td>
+<td>quota</td>
+<td>per-owner limits on the sum of live tasks: <code dir="auto">maxTasks</code> (0–1024), <code dir="auto">cpus</code>, <code dir="auto">memoryMiB</code>, <code dir="auto">workspaceMiB</code>, <code dir="auto">maxTtlSeconds</code>; unset fields are unlimited</td>
+</tr>
+</tbody>
+</table>
+<p>A task's <code dir="auto">cpus</code> and <code dir="auto">memoryMiB</code> are limits, not reservations. A new task is refused with
+<code dir="auto">host_capacity</code> when the sum of the memory limits of live tasks would pass
+(host memory − <code dir="auto">memoryReserveMiB</code>) × <code dir="auto">memoryOvercommit</code>, when the sum of CPU limits would pass
+CPUs × <code dir="auto">cpuOvercommit</code>, or when <code dir="auto">MemAvailable</code> is below its memory limit plus
+<code dir="auto">memorySafetyMarginMiB</code>. See <a href="/CoreClaudeDSH-docs/guides/operate/host-capacity/">host capacity</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="audit-backup-upgrade-and-restart-survival">Audit, backup, upgrade and restart survival</h2><a class="sl-anchor-link" href="#audit-backup-upgrade-and-restart-survival"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Audit, backup, upgrade and restart survival”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">audit.retainDays</code></td>
+<td>integer ≥ 1, <code dir="auto">30</code></td>
+<td>how long egress audit files of ended sessions are kept</td>
+</tr>
+<tr>
+<td><code dir="auto">backup.recipientFile</code></td>
+<td>path</td>
+<td>X25519 public key file (<code dir="auto">bastionctl backup keygen</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">backup.dir</code>, <code dir="auto">backup.keep</code></td>
+<td>path; 1–1000</td>
+<td>default directory and number of backups kept</td>
+</tr>
+<tr>
+<td><code dir="auto">backup.warnAfterDays</code></td>
+<td>1–365, <code dir="auto">7</code></td>
+<td>doctor D-BKP-01 warns after this long without a backup</td>
+</tr>
+<tr>
+<td><code dir="auto">upgrade.autoMigrate</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td><code dir="auto">false</code>: bastiond refuses to start on older state and names <code dir="auto">bastionctl upgrade migrate</code></td>
+</tr>
+<tr>
+<td><code dir="auto">survival.mode</code></td>
+<td><code dir="auto">off</code>, <code dir="auto">restart</code>, <code dir="auto">reboot</code>; <code dir="auto">off</code></td>
+<td><code dir="auto">off</code>: every task is shredded when bastiond stops; <code dir="auto">restart</code>: keys wrapped by the KEK are kept in <code dir="auto">/run</code>, so tasks survive a bastiond restart but not a reboot; <code dir="auto">reboot</code>: wrapped keys are kept on the state disk</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.keysDir</code></td>
+<td>path</td>
+<td>where envelopes are kept; default <code dir="auto">/run/dsh-bastion/keys</code> (<code dir="auto">restart</code>, must be tmpfs) or <code dir="auto">&#x3C;stateDir>/state/keys</code> (<code dir="auto">reboot</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.runtimeDir</code></td>
+<td>path, <code dir="auto">/run/dsh-bastion/rt</code></td>
+<td>runtime facts needed to adopt a task</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.kek.provider</code></td>
+<td><code dir="auto">file</code>, <code dir="auto">systemd-creds</code>, <code dir="auto">vault-transit</code>, <code dir="auto">exec</code>; <code dir="auto">file</code></td>
+<td>where the key-encryption key lives</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.kek.file.path</code></td>
+<td>path</td>
+<td>the file KEK</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.kek.systemdCreds.withKey</code></td>
+<td><code dir="auto">host</code>, <code dir="auto">tpm2</code>, <code dir="auto">host+tpm2</code>; <code dir="auto">host</code></td>
+<td>systemd credentials key</td>
+</tr>
+<tr>
+<td><code dir="auto">survival.kek.vaultTransit.address</code>, <code dir="auto">.key</code>, <code dir="auto">.tokenFile</code>, <code dir="auto">.caFile</code></td>
+<td>https URL, key name, paths</td>
+<td>Vault transit</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="model-sources">Model sources</h2><a class="sl-anchor-link" href="#model-sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Model sources”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">modelSources.consoleEditable</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>admins may edit model sources in the console</td>
+</tr>
+<tr>
+<td><code dir="auto">modelSources.allowedHosts</code></td>
+<td>up to 256 host names or <code dir="auto">.suffix</code></td>
+<td>hosts a source may point at; absent means any public host</td>
+</tr>
+<tr>
+<td><code dir="auto">modelSources.allowPrivateHosts</code></td>
+<td>up to 64 host names or IP literals</td>
+<td>hosts that may resolve to private addresses (in-house model servers)</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/CoreClaudeDSH-docs/guides/operate/model-sources/">model sources</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="plugins">Plugins</h2><a class="sl-anchor-link" href="#plugins"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Plugins”</span></a></div>
+<p>Absent: enabled with an empty catalog, managed from the console
+(<a href="/CoreClaudeDSH-docs/guides/extend/dsh-plugins/">Third-party dsh plugins</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">plugins.enabled</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>the feature</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.management</code></td>
+<td><code dir="auto">console</code>, <code dir="auto">root-only</code>; <code dir="auto">console</code></td>
+<td><code dir="auto">root-only</code> makes the console read-only for the catalog</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.sources.npm.enabled</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>registry source</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.sources.npm.registry</code></td>
+<td>host, <code dir="auto">registry.npmjs.org</code></td>
+<td>the registry the builder reaches through the gateway</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.sources.local.enabled</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td><code dir="auto">.tgz</code> uploads</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.maxArtifactMiB</code></td>
+<td>1–2048, <code dir="auto">256</code></td>
+<td>size of one built plugin</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.maxArtifactFiles</code></td>
+<td>1–200000, <code dir="auto">30000</code></td>
+<td>files in one built plugin</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.maxUploadMiB</code></td>
+<td>1–512, <code dir="auto">64</code></td>
+<td>size of an uploaded <code dir="auto">.tgz</code></td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.storeMaxMiB</code></td>
+<td>≥ 64, <code dir="auto">4096</code></td>
+<td>store and tarballs together</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.jobTimeoutSeconds</code></td>
+<td>60–3600, <code dir="auto">600</code></td>
+<td>one builder job</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.limits.maxPluginsPerTask</code></td>
+<td>0–8, <code dir="auto">8</code></td>
+<td>plugins in one session</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.volumes.enabled</code></td>
+<td>boolean, <code dir="auto">false</code></td>
+<td>per-user plugin data volumes (gocryptfs, a random key per volume)</td>
+</tr>
+<tr>
+<td><code dir="auto">plugins.volumes.keyFile</code></td>
+<td>path</td>
+<td>KEK file of the volumes (32 random bytes, <code dir="auto">bastionctl plugins volume-init</code>); separate from the survival KEK</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="usage-metering">Usage metering</h2><a class="sl-anchor-link" href="#usage-metering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Usage metering”</span></a></div>
+<p>Absent: metering on, no token limits (<a href="/CoreClaudeDSH-docs/guides/operate/usage-limits/">usage and token limits</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type and default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">meter.enabled</code></td>
+<td>boolean, <code dir="auto">true</code></td>
+<td>metering and token limits</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.lease.ttlSeconds</code></td>
+<td>30–600, <code dir="auto">90</code></td>
+<td>lifetime of the gateway's budget lease</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.lease.renewSeconds</code></td>
+<td>5–300, <code dir="auto">20</code></td>
+<td>lease renewal interval</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.gate.maxConcurrent</code></td>
+<td>1–16, <code dir="auto">4</code></td>
+<td>metered POST requests in flight per task while its lease is enforced</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.gate.outputReserveTokens</code></td>
+<td>1024–1000000, <code dir="auto">16384</code></td>
+<td>output tokens reserved per request</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.gate.queueSeconds</code></td>
+<td>0–120, <code dir="auto">30</code></td>
+<td>how long a request waits for a free slot</td>
+</tr>
+<tr>
+<td><code dir="auto">meter.retention.days</code></td>
+<td>32–3650, <code dir="auto">62</code></td>
+<td>how long usage ledgers are kept</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="read-next">Read next</h2><a class="sl-anchor-link" href="#read-next"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Read next”</span></a></div>
+<ul>
+<li><a href="/CoreClaudeDSH-docs/reference/config/console/">console.patch.yml</a></li>
+<li><a href="/CoreClaudeDSH-docs/reference/config/egress-policy/">Egress policies and presets</a></li>
+<li><a href="/CoreClaudeDSH-docs/guides/operate/">Operations overview</a></li>
+</ul></div><footer class="sl-flex" data-astro-cid-6qtqdzcn><div class="meta sl-flex" data-astro-cid-6qtqdzcn></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-hugxuskx><a href="/CoreClaudeDSH-docs/reference/" rel="prev" data-astro-cid-hugxuskx><svg data-astro-cid-hugxuskx="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-d7fdq4bh><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-hugxuskx>Previous<br data-astro-cid-hugxuskx><span class="link-title" data-astro-cid-hugxuskx>Reference index</span></span></a><a href="/CoreClaudeDSH-docs/reference/config/console/" rel="next" data-astro-cid-hugxuskx><svg data-astro-cid-hugxuskx="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-d7fdq4bh><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-hugxuskx>Next<br data-astro-cid-hugxuskx><span class="link-title" data-astro-cid-hugxuskx>console.patch.yml</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
