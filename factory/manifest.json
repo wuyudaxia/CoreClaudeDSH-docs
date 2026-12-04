@@ -1,0 +1,351 @@
+{
+  "version": "1",
+  "stations": [
+    {
+      "id": "visitor",
+      "n": 1,
+      "name": {
+        "en": "Visitor terminal",
+        "zh": "访客终端"
+      }
+    },
+    {
+      "id": "console",
+      "n": 2,
+      "name": {
+        "en": "Front gate and control room",
+        "zh": "大门与控制室"
+      }
+    },
+    {
+      "id": "badge-check",
+      "n": 3,
+      "name": {
+        "en": "Badge check",
+        "zh": "门禁验卡"
+      }
+    },
+    {
+      "id": "switchboard",
+      "n": 4,
+      "name": {
+        "en": "Sorting counter",
+        "zh": "分拣台"
+      }
+    },
+    {
+      "id": "wristband",
+      "n": 5,
+      "name": {
+        "en": "Wristband desk",
+        "zh": "手环发放台"
+      }
+    },
+    {
+      "id": "rc-dock",
+      "n": 6,
+      "name": {
+        "en": "Remote dock",
+        "zh": "远程码头"
+      }
+    },
+    {
+      "id": "dock-inspector",
+      "n": 7,
+      "name": {
+        "en": "Dock inspector",
+        "zh": "码头检查员"
+      }
+    },
+    {
+      "id": "kiosks",
+      "n": 8,
+      "name": {
+        "en": "Control-room panels",
+        "zh": "控制室面板"
+      }
+    },
+    {
+      "id": "bastiond",
+      "n": 9,
+      "name": {
+        "en": "Plant office",
+        "zh": "厂长办公室"
+      }
+    },
+    {
+      "id": "ledger",
+      "n": 10,
+      "name": {
+        "en": "Ledger office",
+        "zh": "账房"
+      }
+    },
+    {
+      "id": "bastionctl",
+      "n": 11,
+      "name": {
+        "en": "Manager’s intercom",
+        "zh": "厂长内线"
+      }
+    },
+    {
+      "id": "docker",
+      "n": 12,
+      "name": {
+        "en": "Construction crane",
+        "zh": "施工吊车"
+      }
+    },
+    {
+      "id": "cell",
+      "n": 13,
+      "name": {
+        "en": "Sealed work cell",
+        "zh": "密封工作间"
+      }
+    },
+    {
+      "id": "strongbox",
+      "n": 14,
+      "name": {
+        "en": "Strongbox",
+        "zh": "保险柜"
+      }
+    },
+    {
+      "id": "egress-gateway",
+      "n": 15,
+      "name": {
+        "en": "Customs house",
+        "zh": "海关（出网网关）"
+      }
+    },
+    {
+      "id": "meter",
+      "n": 16,
+      "name": {
+        "en": "Usage turnstile",
+        "zh": "用量闸机"
+      }
+    },
+    {
+      "id": "model-provider",
+      "n": 17,
+      "name": {
+        "en": "Model supplier",
+        "zh": "模型供应商"
+      }
+    },
+    {
+      "id": "depot-allowed",
+      "n": 18,
+      "name": {
+        "en": "Allowed depot",
+        "zh": "允许的仓库"
+      }
+    },
+    {
+      "id": "depot-blocked",
+      "n": 19,
+      "name": {
+        "en": "Closed depot",
+        "zh": "未放行的仓库"
+      }
+    },
+    {
+      "id": "logbooks",
+      "n": 20,
+      "name": {
+        "en": "Chained logbooks",
+        "zh": "链式台账"
+      }
+    },
+    {
+      "id": "tool-workshop",
+      "n": 21,
+      "name": {
+        "en": "Tool workshop",
+        "zh": "工具车间"
+      }
+    },
+    {
+      "id": "user-workshop",
+      "n": 22,
+      "name": {
+        "en": "Your own workshop",
+        "zh": "你自己的车间"
+      }
+    },
+    {
+      "id": "connector",
+      "n": 23,
+      "name": {
+        "en": "Tube layer",
+        "zh": "铺管机"
+      }
+    },
+    {
+      "id": "dsh-plugin",
+      "n": 24,
+      "name": {
+        "en": "Phone line and remote switch",
+        "zh": "电话线与远程开关"
+      }
+    },
+    {
+      "id": "local-workshop",
+      "n": 25,
+      "name": {
+        "en": "In-house bench room",
+        "zh": "厂内工作台"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "The big picture",
+        "zh": "全景"
+      },
+      "steps": 9
+    },
+    {
+      "id": "create-task",
+      "title": {
+        "en": "Building a cell",
+        "zh": "建造工作间"
+      },
+      "steps": 9
+    },
+    {
+      "id": "model-call",
+      "title": {
+        "en": "A model call",
+        "zh": "一次模型调用"
+      },
+      "steps": 7
+    },
+    {
+      "id": "blocked-host",
+      "title": {
+        "en": "A blocked host and an access request",
+        "zh": "被拦截的主机与申请访问"
+      },
+      "steps": 6
+    },
+    {
+      "id": "enter-ui",
+      "title": {
+        "en": "Watching a cell through its window",
+        "zh": "通过观察窗查看工作间"
+      },
+      "steps": 5
+    },
+    {
+      "id": "rc-pair",
+      "title": {
+        "en": "Fitting the tube (enrollment)",
+        "zh": "接入管道（登记）"
+      },
+      "steps": 5
+    },
+    {
+      "id": "rc-session",
+      "title": {
+        "en": "Working through the tube",
+        "zh": "通过管道工作"
+      },
+      "steps": 7
+    },
+    {
+      "id": "live-share",
+      "title": {
+        "en": "Live share and the sandbox policy",
+        "zh": "实时共享与沙箱策略"
+      },
+      "steps": 6
+    },
+    {
+      "id": "budget",
+      "title": {
+        "en": "Usage limits and ledgers",
+        "zh": "用量上限与账本"
+      },
+      "steps": 4
+    },
+    {
+      "id": "plugin-catalog",
+      "title": {
+        "en": "A new tool",
+        "zh": "引入新工具"
+      },
+      "steps": 5
+    },
+    {
+      "id": "restarts",
+      "title": {
+        "en": "Night shift: restarts",
+        "zh": "夜班：重启"
+      },
+      "steps": 2
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-cell-internet",
+      "at": "cell",
+      "question": {
+        "en": "Try to reach the internet directly",
+        "zh": "试着直接上网"
+      },
+      "steps": 2
+    },
+    {
+      "id": "probe-blocked-host",
+      "at": "egress-gateway",
+      "question": {
+        "en": "Send to a host that is not allowed",
+        "zh": "访问未放行的主机"
+      },
+      "steps": 2
+    },
+    {
+      "id": "probe-unknown-host",
+      "at": "console",
+      "question": {
+        "en": "Visit an unknown host name",
+        "zh": "访问未知主机名"
+      },
+      "steps": 1
+    },
+    {
+      "id": "probe-bastiond-call",
+      "at": "bastiond",
+      "question": {
+        "en": "Can bastiond call the console?",
+        "zh": "bastiond 能主动调用控制台吗？"
+      },
+      "steps": 2
+    },
+    {
+      "id": "probe-reach-machine",
+      "at": "rc-dock",
+      "question": {
+        "en": "Can the factory reach into my machine?",
+        "zh": "工厂能进入我的机器吗？"
+      },
+      "steps": 2
+    },
+    {
+      "id": "probe-key-path",
+      "at": "egress-gateway",
+      "question": {
+        "en": "Where can the real key go?",
+        "zh": "真密钥能去哪里？"
+      },
+      "steps": 2
+    }
+  ]
+}
